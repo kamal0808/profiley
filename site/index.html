@@ -4,201 +4,226 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="msvalidate.01" content="27BE46D0D93077B9F023E336C6D66F3D">
-<title>Profiley: open every link in the right browser profile</title>
-<meta name="description" content="Open every link in the right browser profile. Free for Mac.">
-<meta property="og:title" content="Profiley">
-<meta property="og:description" content="Open every link in the right browser profile. Free for Mac.">
+<title>Profiley: open links from Slack and other Mac apps in the right Chrome profile</title>
+<meta name="description" content="Links from Slack open in the wrong Chrome profile. Profiley is a free Mac app: pick a profile for a site once, and it opens there from then on.">
+<meta property="og:title" content="Links from Slack open in the wrong Chrome profile. Fixed.">
+<meta property="og:description" content="Profiley is a free, open source Mac app. Pick a profile for a site once, and every link to it from another app opens there.">
+<meta property="og:image" content="https://profiley.topc.social/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Profiley popup on a Mac showing four profile cards (Client, Personal, Work, Private) and the line “from Slack”, next to the headline “Links open in the wrong Chrome profile. Profiley fixes it.”">
+<meta property="og:url" content="https://profiley.topc.social/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://profiley.topc.social/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-<style>body{margin:0;background:#F5F6F8}a{color:#0C0D10}a:hover{color:#3A3D45}*{box-sizing:border-box}
-input,textarea,select{width:100%;font:inherit;font-size:17px;color:#0C0D10;background:#fff;border:1px solid #D5D8DF;border-radius:12px;padding:13px 14px;min-height:48px}
-textarea{min-height:140px;resize:vertical}
-.choice{display:flex;gap:10px;flex-wrap:wrap}
-.choice label{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #D5D8DF;border-radius:12px;padding:12px 16px;min-height:48px;cursor:pointer;font-weight:500}
-.choice input{width:auto;min-height:0;accent-color:#0C0D10}
-.lbl{display:block;font-weight:600;font-size:17px;margin:28px 0 10px}</style>
+<style>
+body{margin:0;background:#F5F6F8;color:#0C0D10;font-family:'Figtree',system-ui,sans-serif;font-size:18px;line-height:1.55}a{color:#0C0D10}a:hover{color:#3A3D45}*{box-sizing:border-box}img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+.cap{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#565A63}
+.big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.03em}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
+.btn{font:inherit;text-decoration:none;font-weight:600;font-size:18px;border:0;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:16px 26px;cursor:pointer;background:#C6F24E;color:#0C0D10}
+.btn.dark{background:#0C0D10;color:#fff}
+a:focus-visible{outline:3px solid #0C0D10;outline-offset:2px}
+header{padding-top:24px;padding-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:16px;font-weight:500;color:#3A3D45}
+nav .btn{font-size:15px;padding:11px 18px;min-height:44px;border-radius:999px;color:#fff}
+.hero{padding-top:48px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.pill{display:inline-block;margin:0 0 28px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid #E3E5EA;font-size:15px;font-weight:600;color:#3A3D45}
+.help{margin:14px 0 0;font-size:15px;color:#565A63;max-width:520px}
+.shot{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 30px 80px rgba(12,13,16,.18)}
+.dark-s{background:#0C0D10;color:#F5F6F8}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-bottom:28px}
+.flow .n{background:#17181D;border:1px solid #2A2C33;border-radius:18px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.flow .n .num{font-family:'JetBrains Mono',monospace;font-size:14px;color:#8B8F99}
+.flow .n b{font-size:20px;line-height:1.25;font-weight:600}
+.flow .n.bad{border-color:#B8493E;background:#2A1614}
+.flow .ar{align-self:center;color:#8B8F99;font-size:26px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#2A2C33;color:#F5F6F8}
+.chip i{width:12px;height:12px;border-radius:50%;display:block}
+.sel{display:inline-flex;gap:8px;margin-top:4px}
+.ex{background:#fff;color:#0C0D10;border-radius:20px;overflow:hidden;max-width:720px}
+.ex .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid #E3E5EA;background:#F5F6F8}
+.ex .bar i{width:11px;height:11px;border-radius:50%;background:#D5D8DF;display:block}
+.ex .bar .who{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#3A3D45}
+.ex .bar .who span{width:16px;height:16px;border-radius:50%;background:#7A7FD0;display:block}
+.ex .body{padding:36px 28px;text-align:center}
+.ex h3{margin:0 0 8px;font-size:28px;font-weight:700}
+.ex p{margin:0;color:#565A63;font-size:16px}
+.ex .fake{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:8px;background:#E3E5EA;color:#565A63;font-weight:600;font-size:15px}
+.ex+.cap{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.stat{background:#fff;border:1px solid #E3E5EA;border-radius:20px;padding:22px 24px}
+.stat b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(40px,5vw,56px);line-height:1;letter-spacing:-.035em}
+.stat span{display:block;margin-top:10px;font-size:15px;color:#565A63;line-height:1.4}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#1F9E8F;display:block}
+.panel{background:#fff;border:1px solid #E3E5EA;border-radius:20px;padding:24px 26px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:170px;margin:18px 0 8px}
+.bars>div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.bars b{display:block;width:100%;background:#1F9E8F;border-radius:6px 6px 0 0;min-height:3px}
+.bars b.hi{background:#C6F24E;box-shadow:inset 0 0 0 1.5px #0C0D10}
+.bars .v{font-weight:700;font-size:15px}
+.bars .l{font-size:12px;color:#565A63;white-space:nowrap}
+.who3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #E3E5EA;border-radius:20px;padding:26px 26px 28px}
+.card h3{margin:14px 0 8px;font-weight:700;font-size:24px;letter-spacing:-.015em}
+.card p{margin:0;color:#3A3D45;font-size:17px}
+.tag{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:700}
+.tag.yes{background:#C6F24E}.tag.no{background:#FDE7E4;color:#7A1414}.tag.say{background:#E3E5EA;color:#3A3D45}
+.chip2{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#C6F24E;font-size:12px;font-weight:700;vertical-align:middle}.chip2.soon{background:transparent;border:1.5px dashed #8B8F99;color:#565A63}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.steps .card{display:flex;flex-direction:column}
+.steps img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #E3E5EA;margin-top:auto}
+.steps .card p{margin-bottom:18px}.steps .chip2{align-self:flex-start;margin:0 0 0}.steps .head{display:flex;align-items:center;gap:8px}
+.code{margin-top:auto;background:#0C0D10;color:#F5F6F8;border-radius:14px;padding:16px 18px;font-size:13px;line-height:1.6}
+.code .c{color:#8B8F99}.code .k{color:#C6F24E}
+.price{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.free{flex:1 1 260px;background:#0C0D10;color:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-width:0}
+.free b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(64px,9vw,104px);line-height:.9;letter-spacing:-.04em;color:#C6F24E}
+.free span{font-size:17px;color:#B9BBC2}
+.catch{flex:2 1 460px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.catch div{background:#fff;border:1px solid #E3E5EA;border-radius:16px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4}
+.catch .ic{flex:none;width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:#FFE9A8;color:#5A4300}
+.catch small{display:block;margin-top:3px;font-size:14px;color:#565A63}
+.close{background:#C6F24E;border-radius:28px;padding:clamp(36px,6vw,80px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+@media (max-width:860px){.flow{grid-template-columns:1fr}.flow .ar{transform:rotate(90deg);justify-self:center}}
+@media (max-width:520px){.bars{gap:4px}.bars .l{font-size:10px}.bars .v{font-size:12px}}
+</style>
 <script src="/a.js" defer></script>
 </head>
 <body>
 
-<div style="width: 100%; background: #F5F6F8; color: #0C0D10; font-family: 'Figtree', system-ui, sans-serif; font-size: 18px; line-height: 1.55;">
+<header class="wrap">
+  <a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+    <span aria-hidden="true" style="position:relative;width:34px;height:22px;display:inline-block;">
+      <span style="position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#1F9E8F;"></span>
+      <span style="position:absolute;left:12px;top:0;width:22px;height:22px;border-radius:50%;background:#C6F24E;mix-blend-mode:multiply;"></span>
+    </span>
+    <span class="big" style="font-size:22px;letter-spacing:-.02em;">Profiley</span>
+  </a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="https://github.com/kamal0808/profiley">GitHub</a>
+    <a class="btn dark" href="/install" data-dl="nav">Download</a>
+  </nav>
+</header>
 
-  <header style="max-width: 1180px; margin: 0 auto; padding: 24px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
-    <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0C0D10;">
-      <span aria-hidden="true" style="position: relative; width: 34px; height: 22px; display: inline-block;">
-        <span style="position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #1F9E8F;"></span>
-        <span style="position: absolute; left: 12px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #C6F24E; mix-blend-mode: multiply;"></span>
-      </span>
-      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em;">Profiley</span>
-    </a>
-    <nav style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
-      <a href="#how" style="text-decoration: none; font-size: 16px; font-weight: 500; color: #3A3D45;">How it works</a>
-      <a href="https://github.com/kamal0808/profiley" style="text-decoration: none; font-size: 16px; font-weight: 500; color: #3A3D45;">GitHub</a>
-      <a href="/install" style="text-decoration: none; background: #0C0D10; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center;">Download</a>
-    </nav>
-  </header>
+<main>
+  <section id="top" class="wrap hero">
+    <div style="flex:1 1 440px;min-width:0;">
+      <p class="cap" style="margin:0 0 20px;display:inline-flex;align-items:center;gap:8px;color:#3A3D45;"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#C6F24E;box-shadow:0 0 0 1.5px #0C0D10;"></span>Free for Mac. Open source.</p>
+      <h1 class="big" style="margin:0 0 24px;font-size:clamp(34px,4.4vw,56px);line-height:1;letter-spacing:-.035em;">Links from Slack open in the wrong Chrome profile. Profiley opens each one in the right profile.</h1>
+      <p style="margin:0 0 20px;max-width:520px;font-size:20px;color:#3A3D45;">Pick a profile for a site once. After that, it opens there on its own.</p>
+      <p class="pill">For Mac users who keep work, client and personal in separate Chrome profiles</p>
+      <div><a class="btn" href="/install" data-dl="hero"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M6 11l6 6 6-6"/><path d="M5 20h14"/></svg>Download for Mac</a></div>
+      <p class="help">Free. macOS 12 or later. Not signed by Apple, so the first open needs one extra confirm.</p>
+    </div>
+    <figure style="flex:1 1 440px;min-width:0;margin:0;">
+      <img class="shot" src="hero-popup.png" width="906" height="772" alt="The Profiley popup: Open docs.google.com in Client, Personal, Work or Private, with the line “from Slack” and a box to always open this site this way">
+      <figcaption style="margin-top:14px;font-size:14px;color:#565A63;">The real popup, with demo profiles. This link came from Slack. Works with Chrome, Comet, Brave, Edge and Vivaldi.</figcaption>
+    </figure>
+  </section>
 
-  <section id="top" style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
-    <div style="flex: 1 1 460px; min-width: 0;">
-      <p style="margin: 0 0 20px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #3A3D45;">
-        <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #C6F24E;"></span>
-        Free for Mac
-      </p>
-      <h1 style="margin: 0 0 24px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(48px, 7vw, 92px); line-height: 0.95; letter-spacing: -0.035em;">Open every link in the right browser profile.</h1>
-      <p style="margin: 0 0 36px; max-width: 520px; font-size: 20px; color: #3A3D45;">No more work links from Slack landing in your personal Chrome. Pick a profile once, and Profiley remembers.</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
-        <a href="/install" style="text-decoration: none; background: #C6F24E; color: #0C0D10; font-weight: 600; font-size: 18px; padding: 16px 26px; border-radius: 14px; display: inline-flex; align-items: center; gap: 10px; min-height: 56px; box-sizing: border-box;">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"></path><path d="M6 11l6 6 6-6"></path><path d="M5 20h14"></path></svg>
-          Download for Mac
-        </a>
-        <span style="font-size: 15px; color: #565A63;">macOS 12 or later · open source</span>
+  <section class="dark-s">
+    <div class="wrap" style="padding-top:88px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;">
+      <h2 class="big" style="flex:2 1 520px;min-width:0;margin:0;font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.04;letter-spacing:-.025em;">Your Mac gives every link to Chrome. It never says which profile.</h2>
+      <p style="flex:1 1 320px;min-width:0;margin:0;font-size:18px;color:#B9BBC2;">So the link opens in whichever profile was last in front. Chrome has no setting to change that.</p>
+    </div>
+    <div class="wrap" style="padding-bottom:88px;">
+      <div class="flow">
+        <div class="n"><span class="num">1</span><b>You click a link in Slack</b><span class="chip"><i style="background:#7A5AD8"></i>docs link, from a work chat</span></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="n"><span class="num">2</span><b>Mac hands it to the browser, not to a profile</b><span class="chip">Chrome</span></div>
+        <span class="ar" aria-hidden="true">→</span>
+        <div class="n bad"><span class="num">3</span><b>Opens in whichever profile was last in front</b><span class="chip"><i style="background:#7A7FD0"></i>Personal</span></div>
       </div>
-      <p style="margin: 28px 0 0; font-size: 15px; color: #565A63;">Works with Chrome, Comet, Brave, Edge and Vivaldi.</p>
-    </div>
-
-    <div style="flex: 1 1 520px; min-width: 0;">
-      <video autoplay muted loop playsinline poster="demo-poster.jpg" aria-label="A link clicked in Slack shows the Profiley popup; picking Work opens it in the Work profile, and the next link opens there straight away" style="display: block; width: 100%; height: auto; border-radius: 24px; border: 1px solid #E3E5EA; box-shadow: 0 30px 80px rgba(12,13,16,0.14);">
-        <source src="demo.webm" type="video/webm">
-        <source src="demo.mp4" type="video/mp4">
-      </video>
-    </div>
-  </section>
-
-  <section style="background: #0C0D10; color: #F5F6F8;">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end;">
-      <h2 style="flex: 2 1 520px; min-width: 0; margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.04; letter-spacing: -0.025em;">Copy the link. Switch profiles. Paste it again. Every single time.</h2>
-      <p style="flex: 1 1 320px; min-width: 0; margin: 0; font-size: 18px; color: #B9BBC2;">Your Mac sends links to Chrome, not to a profile, so Chrome uses whichever window was open last. Chrome has no setting for it. Profiley is that setting.</p>
-    </div>
-  </section>
-
-  <section id="how" style="max-width: 1180px; margin: 0 auto; padding: 112px 24px 40px;">
-    <p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #565A63;">How it works</p>
-    <h2 style="margin: 0 0 56px; max-width: 760px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.03em;">Three steps. Then you forget it's there.</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-      <div style="background: #FFFFFF; border: 1px solid #E3E5EA; border-radius: 20px; padding: 32px 28px;">
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #565A63;">01</span>
-        <h3 style="margin: 18px 0 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.015em;">Install</h3>
-        <p style="margin: 0; color: #3A3D45;">It finds the browser you use and your profiles in it, pictures and all. Nothing to set up.</p>
+      <div class="ex" role="img" aria-label="Example: a work document opened in a personal profile, showing “You need access”">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="who"><span></span>Personal</span></div>
+        <div class="body"><h3>You need access</h3><p>This page belongs to your work account.</p><span class="fake">Request access</span></div>
       </div>
-      <div style="background: #FFFFFF; border: 1px solid #E3E5EA; border-radius: 20px; padding: 32px 28px;">
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #565A63;">02</span>
-        <h3 style="margin: 18px 0 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.015em;">Click any link</h3>
-        <p style="margin: 0; color: #3A3D45;">A new site asks which profile. Click one, or press 1, 2 or 3.</p>
+      <p class="cap" style="color:#8B8F99;">Example: your work doc, opened in your personal profile.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:104px;padding-bottom:40px;">
+    <p class="cap" style="margin:0 0 14px;">The proof so far</p>
+    <h2 class="big" style="margin:0 0 12px;max-width:760px;font-size:clamp(32px,4.2vw,52px);line-height:1;">Used daily by the person who made it.</h2>
+    <p style="margin:0 0 36px;max-width:640px;color:#3A3D45;">Strangers using it: not confirmed yet. We would rather say so than guess.</p>
+    <div class="stats" style="margin-bottom:16px;">
+      <div class="stat"><b>1,948</b><span>links opened on Kamal’s Mac since the counter began, from the app’s own counter, read 2 Dec 2026.</span></div>
+      <div class="stat"><b>117</b><span>sites saved to a profile, on the same Mac.</span><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="stat"><b>13</b><span>releases, 15 Oct to 11 Nov 2026.</span></div>
+      <div class="stat"><b>49</b><span>downloads of the release files (including Kamal’s own and updates), plus 1 GitHub star. Counted 2 Dec 2026.</span></div>
+    </div>
+    <div class="panel" style="margin-bottom:16px;">
+      <p class="cap" style="margin:0;">Downloads of each release, from GitHub</p>
+      <div class="bars" role="img" aria-label="Downloads per release: 1.0 has 4, 1.1 has 5, 1.2 has 2, 1.3 has 3, 1.4 has 2, 1.5 has 1, 1.6 has 2, 1.7 has 1, 1.8 has 4, 1.9 has 3, 1.10 has 3, 1.11 has 8, 1.12 has 11"><div><span class="v">4</span><b style="height:44px"></b><span class="l">1.0</span></div><div><span class="v">5</span><b style="height:55px"></b><span class="l">1.1</span></div><div><span class="v">2</span><b style="height:22px"></b><span class="l">1.2</span></div><div><span class="v">3</span><b style="height:33px"></b><span class="l">1.3</span></div><div><span class="v">2</span><b style="height:22px"></b><span class="l">1.4</span></div><div><span class="v">1</span><b style="height:11px"></b><span class="l">1.5</span></div><div><span class="v">2</span><b style="height:22px"></b><span class="l">1.6</span></div><div><span class="v">1</span><b style="height:11px"></b><span class="l">1.7</span></div><div><span class="v">4</span><b style="height:44px"></b><span class="l">1.8</span></div><div><span class="v">3</span><b style="height:33px"></b><span class="l">1.9</span></div><div><span class="v">3</span><b style="height:33px"></b><span class="l">1.10</span></div><div><span class="v">8</span><b style="height:87px"></b><span class="l">1.11</span></div><div><span class="v">11</span><b class="hi" style="height:120px"></b><span class="l">1.12</span></div></div>
+      <p style="margin:0;font-size:14px;color:#565A63;">Release number along the bottom, 1.0 on 15 Oct to 1.12 on 11 Nov 2026. Counted 2 Dec 2026.</p>
+    </div>
+    <div class="who3">
+      <div class="card"><span class="tag yes">Used</span><h3>Kamal, daily</h3><p>It is his default browser.</p></div>
+      <div class="card"><span class="tag say">One early tester, paraphrased</span><h3>Links felt slow</h3><p>And being asked to change the default browser cost trust. We changed how it hands links over.</p></div>
+      <div class="card"><span class="tag no">Not yet</span><h3>No regular users yet</h3><p>As of 8 Nov, the only Macs active in our anonymous count over 60 days were Kamal’s own.</p></div>
+    </div>
+  </section>
+
+  <section id="how" class="wrap" style="padding-top:88px;padding-bottom:40px;">
+    <p class="cap" style="margin:0 0 14px;">How it works</p>
+    <h2 class="big" style="margin:0 0 48px;max-width:760px;font-size:clamp(36px,4.6vw,60px);line-height:1;">Pick once. It remembers.</h2>
+    <div class="steps">
+      <div class="card"><span class="mono" style="color:#565A63;">01</span><span class="chip2">Live</span><h3 class="big">Install</h3><p>Drag it in, confirm once in macOS (it isn’t signed by Apple), then press “Make default browser”.</p><img src="step-open-anyway.jpg" width="1440" height="760" loading="lazy" alt="System Settings, Privacy and Security: Profiley was blocked, with the Open Anyway button"></div>
+      <div class="card"><span class="mono" style="color:#565A63;">02</span><span class="chip2">Live</span><h3 class="big">Click any link</h3><p>A saved site opens straight in its profile. A new one shows the popup: click, or press the number under a profile (Private is last).</p><img src="popup-plain.png" width="906" height="744" loading="lazy" alt="The Profiley popup for a link, with Client, Personal, Work and Private"></div>
+      <div class="card"><span class="mono" style="color:#565A63;">03</span><span class="chip2">Live</span><h3 class="big">Tick to remember</h3><p>Tick “Always open this site this way”. Next time, no popup. Hold Shift while clicking to bring it back.</p><img src="popup-saved.png" width="906" height="828" loading="lazy" alt="The Profiley popup after a site is saved: “docs.google.com always opens in Client”, with a Forget button"></div>
+      <div class="card"><span class="mono" style="color:#565A63;">04</span><span class="chip2 soon">Coming</span><h3 class="big">Let your AI agent pick the profile</h3><p>A profiley:// link will open a URL in a named profile. It is not in the v1.12 download yet.</p><div class="code mono"><span class="c"># not released yet</span><br><span class="k">profiley://open</span>?profile=Work<br>&amp;url=https%3A%2F%2Fexample.com</div></div>
+    </div>
+  </section>
+
+  <section id="catch" class="wrap" style="padding-top:72px;padding-bottom:96px;">
+    <p class="cap" style="margin:0 0 14px;">Price and the catch</p>
+    <h2 class="big" style="margin:0 0 12px;max-width:760px;font-size:clamp(32px,4.2vw,52px);line-height:1;">Free, and open source.</h2>
+    <p style="margin:0 0 32px;max-width:640px;color:#3A3D45;">No account. Your saved sites stay in one file on your Mac.</p>
+    <div class="price">
+      <div class="free"><b>₹0</b><span>MIT licence. <a href="https://github.com/kamal0808/profiley" style="color:#fff;">Read the code.</a></span></div>
+      <div class="catch">
+        <div><span class="ic">!</span><span>Not signed by Apple<small>The first open needs one extra confirm.</small></span></div>
+        <div><span class="ic">!</span><span>Mac only<small>macOS 12 or later. Not tested on macOS 27 yet.</small></span></div>
+        <div><span class="ic">!</span><span>Chrome, Comet, Brave, Edge and Vivaldi<small>One browser at a time. Safari, Firefox and Arc work as “open in” choices only, with no profiles.</small></span></div>
+        <div><span class="ic">!</span><span>Links you click inside Chrome don’t reach it<small>Only links from other apps do.</small></span></div>
+        <div><span class="ic">!</span><span>Counts installs anonymously<small>A random ID and the version, at most once a day. See <a href="/privacy">Privacy</a>.</small></span></div>
+        <div><span class="ic">!</span><span>No auto-update<small>It tells you in the popup, and you download again.</small></span></div>
       </div>
-      <div style="background: #FFFFFF; border: 1px solid #E3E5EA; border-radius: 20px; padding: 32px 28px;">
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #565A63;">03</span>
-        <h3 style="margin: 18px 0 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.015em;">Tick to remember</h3>
-        <p style="margin: 0; color: #3A3D45;">Next time, that site opens straight in the right profile. No asking.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:40px;">
+    <p style="margin:0;max-width:640px;color:#3A3D45;">Something broke, or a browser is missing? <a href="/feedback">Send feedback</a>. It is also in the menu bar icon.</p>
+  </section>
+
+  <section class="wrap" style="padding-top:40px;padding-bottom:96px;">
+    <div class="close">
+      <div style="flex:1 1 440px;min-width:0;">
+        <h2 class="big" style="margin:0 0 12px;font-size:clamp(34px,4.6vw,60px);line-height:1;">Stop pasting links between profiles.</h2>
+        <p style="margin:0;font-size:16px;color:#3A3D45;">Free. macOS 12 or later. The first open needs one extra confirm.</p>
       </div>
+      <a class="btn dark" href="/install" data-dl="close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M6 11l6 6 6-6"/><path d="M5 20h14"/></svg>Download for Mac</a>
     </div>
   </section>
+</main>
 
-  <section style="max-width: 1180px; margin: 0 auto; padding: 72px 24px 112px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 32px;">
-    <div style="border-top: 2px solid #0C0D10; padding-top: 18px;">
-      <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 600;">Change your mind</h3>
-      <p style="margin: 0; font-size: 16px; color: #3A3D45;">Hold Shift while clicking a link to get the popup back for a saved site.</p>
-    </div>
-    <div style="border-top: 2px solid #0C0D10; padding-top: 18px;">
-      <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 600;">See every rule</h3>
-      <p style="margin: 0; font-size: 16px; color: #3A3D45;">Open Profiley from Spotlight to edit, remove or add saved sites by hand.</p>
-    </div>
-    <div style="border-top: 2px solid #0C0D10; padding-top: 18px;">
-      <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 600;">No extension</h3>
-      <p style="margin: 0; font-size: 16px; color: #3A3D45;">It sits in place of your default browser. Nothing to install inside Chrome.</p>
-    </div>
-    <div style="border-top: 2px solid #0C0D10; padding-top: 18px;">
-      <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 600;">Stays on your Mac</h3>
-      <p style="margin: 0; font-size: 16px; color: #3A3D45;">Your saved sites live in one file on your Mac. No account, no tracking.</p>
-    </div>
-  </section>
-
-  <section style="max-width: 1180px; margin: 0 auto; padding: 0 24px 96px;">
-    <div style="background: #C6F24E; border-radius: 28px; padding: clamp(40px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between;">
-      <h2 style="flex: 1 1 480px; min-width: 0; margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.03em; color: #0C0D10;">Stop pasting links between profiles. It's free.</h2>
-      <a href="/install" style="text-decoration: none; background: #0C0D10; color: #FFFFFF; font-weight: 600; font-size: 18px; padding: 18px 28px; border-radius: 14px; display: inline-flex; align-items: center; gap: 10px; min-height: 56px; box-sizing: border-box;">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"></path><path d="M6 11l6 6 6-6"></path><path d="M5 20h14"></path></svg>
-        Download for Mac
-      </a>
-    </div>
-  </section>
-
-  <footer style="border-top: 1px solid #E3E5EA;">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; font-size: 15px; color: #565A63;">
-      <p style="margin: 0; max-width: 620px;">Made by <a href="https://github.com/kamal0808">Kamal</a>, built in public on <a href="https://www.ideato.social/projects/profiley">Ideato</a>. Want Arc, Safari or Firefox support? Help build it and own a share of Profiley. A <a href="https://topc.social">TOPC</a> project.</p>
-      <p style="margin: 0; display: flex; gap: 20px; flex-wrap: wrap;"><a href="https://github.com/kamal0808/profiley">Source on GitHub</a><a href="/chrome-profile-links">Chrome profile links on Mac</a><a href="/feedback">Send feedback</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p>
-    </div>
-  </footer>
-</div>
-
-<style>
-#wiz{border:0;padding:0;border-radius:24px;width:min(560px,calc(100vw - 32px));background:#fff;color:#0C0D10;font-family:'Figtree',system-ui,sans-serif;box-shadow:0 40px 100px rgba(12,13,16,.35)}
-#wiz [hidden]{display:none!important}
-#wiz .w-step.on .w-tick path{animation:wdraw .5s .25s ease-out forwards}
-#wiz .w-step.on .w-tick{animation:wpop .4s ease-out}
-@keyframes wdraw{to{stroke-dashoffset:0}}
-@keyframes wpop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-#wiz::backdrop{background:rgba(12,13,16,.55)}
-#wiz .w-step{display:none;padding:32px 32px 24px}
-#wiz .w-step.on{display:block}
-#wiz h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
-#wiz p{margin:0 0 14px;font-size:17px;line-height:1.5;color:#3A3D45}
-#wiz img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #E3E5EA;margin:6px 0 16px}
-#wiz .w-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 32px 28px}
-#wiz .w-dots{display:flex;gap:6px}
-#wiz .w-dots span{width:8px;height:8px;border-radius:50%;background:#D5D8DF}
-#wiz .w-dots span.on{background:#0C0D10}
-#wiz button,#wiz .w-go{font:inherit;font-weight:600;font-size:17px;border:0;border-radius:14px;padding:13px 22px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-#wiz .w-next,#wiz .w-go{background:#0C0D10;color:#fff}
-#wiz .w-back{background:#EEF0F3;color:#0C0D10}
-#wiz .w-x{position:absolute;top:14px;right:14px;width:40px;height:40px;min-height:0;padding:0;justify-content:center;background:transparent;font-size:22px;color:#565A63}
-#wiz ul{list-style:none;padding:0;margin:0 0 18px}
-#wiz li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:17px;color:#3A3D45}
-#wiz li b{color:#0C0D10}
-#wiz .tick{flex:none;width:24px;height:24px;border-radius:12px;background:#C6F24E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
-</style>
-<dialog id="wiz" aria-labelledby="w1">
-  <button class="w-x" type="button" aria-label="Close" data-close>×</button>
-  <section class="w-step on" style="text-align:center">
-    <svg class="w-tick" width="112" height="112" viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r="46" fill="#C6F24E"/>
-      <path d="M30 52 L44 65 L71 37" fill="none" stroke="#0C0D10" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/>
-    </svg>
-    <h2 id="w1" style="margin-top:18px">Free, open source, set up in two minutes</h2>
-    <p>Profiley is made by one person and every line of its code is on <a href="https://github.com/kamal0808/profiley">GitHub</a> for anyone to read. The only thing it sends is an anonymous daily count, and you can turn that off.</p>
-    <p>It isn’t signed by Apple yet (that costs ₹8,700 a year), so your Mac asks you to confirm once. When people start paying for Profiley, the signature is the first thing it buys.</p>
-  </section>
-  <section class="w-step">
-    <h2>Here’s the whole setup</h2>
-    <video class="w-vid" muted loop playsinline preload="none" poster="install-flow-poster.jpg" width="720" height="480" aria-label="Setup: drag Profiley into Applications, press Done, Open Anyway in Privacy and Security, then make it the default browser" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid #E3E5EA;margin:6px 0 16px">
-      <source src="install-flow.webm" type="video/webm">
-      <source src="install-flow.mp4" type="video/mp4">
-    </video>
-    <p>Your Mac asks to make Profiley your default browser: say yes. That’s how links reach it, and it hands every one straight to your own browser, in the right profile.</p>
-  </section>
-  <section class="w-step" style="text-align:center">
-    <h2>Ready?</h2>
-    <p>Download, drag it into Applications, open it. The steps stay on the next page if you need them.</p>
-  </section>
-  <div class="w-foot">
-    <div class="w-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
-    <div style="display:flex;gap:10px">
-      <button class="w-back" type="button" hidden>Back</button>
-      <button class="w-next" type="button">Next</button>
-      <a class="w-go" href="/install" hidden>I understand, download</a>
-    </div>
+<footer style="border-top:1px solid #E3E5EA;">
+  <div class="wrap" style="padding-top:32px;padding-bottom:48px;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;font-size:15px;color:#565A63;">
+    <p style="margin:0;max-width:620px;">Made by <a href="https://github.com/kamal0808">Kamal</a>, built in public on <a href="https://www.ideato.social/projects/profiley">Ideato</a>. A <a href="https://topc.social">TOPC</a> project. Want Arc, Safari or Firefox profiles? They are not built. Pick it up on Ideato.</p>
+    <p style="margin:0;display:flex;gap:20px;flex-wrap:wrap;"><a href="https://github.com/kamal0808/profiley">Source on GitHub</a><a href="/feedback">Send feedback</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p>
   </div>
-</dialog>
-<script>
-(function(){
-  var d=document.getElementById('wiz'); if(!d||!d.showModal) return;
-  var steps=d.querySelectorAll('.w-step'), dots=d.querySelectorAll('.w-dots span'), back=d.querySelector('.w-back'), next=d.querySelector('.w-next'), go=d.querySelector('.w-go'), i=0;
-  function show(n){ i=n; steps.forEach(function(s,k){s.classList.toggle('on',k===n)}); dots.forEach(function(s,k){s.classList.toggle('on',k===n)}); back.hidden=n===0; next.hidden=n===steps.length-1; go.hidden=n!==steps.length-1; if(window.track) track('wizard_step',{step:n+1}); var v=d.querySelector('.w-vid'); if(v){ if(steps[n].contains(v)){ v.currentTime=0; v.play().catch(function(){}); } else v.pause(); } }
-  next.onclick=function(){show(i+1)}; back.onclick=function(){show(i-1)};
-  d.querySelector('[data-close]').onclick=function(){ if(window.track) track('wizard_close',{step:i+1}); d.close()};
-  go.addEventListener('click',function(){ if(window.track) track('download_click'); });
-  document.querySelectorAll('a[href="/install"]').forEach(function(a){ if(d.contains(a)) return; a.addEventListener('click',function(e){ e.preventDefault(); if(window.track) track('wizard_open'); show(0); d.showModal(); }); });
-})();
-</script>
+</footer>
 
+<script>
+document.querySelectorAll('a[data-dl]').forEach(function(a){a.addEventListener('click',function(){if(window.track)track('download_click',{where:a.dataset.dl});});});
+</script>
 </body>
 </html>
