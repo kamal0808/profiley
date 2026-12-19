@@ -1209,12 +1209,13 @@ final class Picker: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDel
     }
 
     // The browser sometimes opens the tab without coming forward, so hand focus to it explicitly.
+    // Only its front window, the one the link landed in: .activateAllWindows raised every window.
     func bringBrowserForward() {
         let id = browser.bundleId
         if #available(macOS 14.0, *) { NSApp.yieldActivation(toApplicationWithBundleIdentifier: id) }
         for delay in [0.0, 0.3, 1.5] {
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-                NSRunningApplication.runningApplications(withBundleIdentifier: id).first?.activate(options: [.activateAllWindows])
+                NSRunningApplication.runningApplications(withBundleIdentifier: id).first?.activate(options: [])
             }
         }
     }
